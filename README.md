@@ -8,6 +8,7 @@ Een onofficiële Nederlandse fanvertaling van **The Great Ace Attorney Chronicle
 - de 8 Escapades
 - de extra's: Onderscheidingen, Kleermaker, Galerij, Auditorium en de speciale filmpjes
 - de uitroepen in beeld en geluid ("Protest!", "Wacht even!", "Pak aan!")
+- het titelscherm ("Druk op een knop")
 
 De aftiteling is Engels gebleven.
 

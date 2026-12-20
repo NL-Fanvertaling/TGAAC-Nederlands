@@ -13,6 +13,14 @@ from export import project_sources, SRC
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 MOD = os.path.join(ROOT, 'mod', 'Nederlands', 'romfs', 'nativeNXx64')
 GMD = 0x242bb29a
+EXTRA = os.path.join(ROOT, 'mod', 'texturen')   # vooraf gemaakte texturen (tools/titelscherm.py), map per ARC
+
+
+def extra_texturen(rel):
+    d = os.path.join(EXTRA, rel)
+    if not os.path.isdir(d):
+        return {}
+    return {f.replace('#', '\\'): open(os.path.join(d, f), 'rb').read() for f in os.listdir(d) if not f.startswith('.')}
 
 
 def load_tsv(path):
@@ -68,7 +76,7 @@ def main(name, only_check):
                 print(f'  {rel} aangepast')
             continue
         data, ver, ents = read_arc(os.path.join(SRC, rel))
-        repl = {}
+        repl = extra_texturen(rel)
         for e in ents:
             if e['type'] == GMD:
                 new = translate_gmd(entry_data(data, e), by_text, nl, layout)
@@ -76,7 +84,7 @@ def main(name, only_check):
                     repl[e['name']] = new
         if repl:
             open(out, 'wb').write(build_arc(os.path.join(SRC, rel), repl))
-            print(f'  {rel}: {len(repl)} tekstbestanden aangepast')
+            print(f'  {rel}: {len(repl)} bestanden aangepast')
     return 0
 
 
