@@ -38,19 +38,6 @@ Zet de map `romfs` op de SD-kaart in:
 /atmosphere/contents/010036E00FB20000/romfs/
 ```
 
-## Zelf bouwen of verbeteren
-
-De vertaling staat als gewone tekst in `translation/*/nl.tsv`: één regel per tekstvak, met het id en daarna de Nederlandse tekst.
-In `translation/woordenlijst.md` staan de vaste termen en de manier van praten per personage.
-
-Met de scripts in `tools/` (Python 3) controleer en bouw je de mod. Daarvoor heb je de uitgepakte `romfs` van je eigen spel nodig, in `extracted/romfs/`:
-
-```
-python3 tools/build.py BB_sce00_eng --check   # controleren (regellengte, tags)
-python3 tools/build.py BB_sce00_eng           # bouwen naar mod/Nederlands/romfs
-python3 tools/verify_mod.py                   # alles nalopen
-```
-
 Fouten of rare zinnen gevonden? Open een issue.
 
 ## Lettertypen
