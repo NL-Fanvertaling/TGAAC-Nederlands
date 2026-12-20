@@ -186,6 +186,11 @@ if __name__ == '__main__':
     for i, (t, maak) in enumerate(EIGEN.items()):
         oud = tex[NAAM % t]; nieuw[NAAM % t] = encode(maak(decode(oud)), oud[:24]); assert len(nieuw[NAAM % t]) == len(oud)
         los.alpha_composite(decode(oud), (0, i * 1024)); los.alpha_composite(decode(nieuw[NAAM % t]), (1024, i * 1024))
+    extra = 'mod/texturen/archive/UI_cmn_eng.arc'            # bv. het vonnis van tools/vonnis.py
+    if os.path.isdir(extra):
+        for f in sorted(os.listdir(extra)):
+            if not f.startswith('.'):
+                nieuw[f.replace('#', '\\')] = open(os.path.join(extra, f), 'rb').read()
     os.makedirs(os.path.dirname(DOEL), exist_ok=True)
     open(DOEL, 'wb').write(build_arc(BRON, nieuw))
     if len(sys.argv) > 1: kaart.save(sys.argv[1]); los.resize((1024, 512 * len(EIGEN))).save(sys.argv[1].replace('.png', '_eigen.png'))

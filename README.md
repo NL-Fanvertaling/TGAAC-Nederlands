@@ -9,6 +9,7 @@ Een onofficiële Nederlandse fanvertaling van **The Great Ace Attorney Chronicle
 - de extra's: Onderscheidingen, Kleermaker, Galerij, Auditorium en de speciale filmpjes, inclusief de plaatjes (menu, tijdschriftcovers van de Escapades)
 - de uitroepen in beeld en geluid ("Protest!", "Wacht even!", "Pak aan!")
 - het titelscherm ("Druk op een knop")
+- het vonnis in beeld ("Niet schuldig" / "Schuldig"), ook in de gotische letters van de Britse rechtbank
 
 De aftiteling is Engels gebleven.
 
