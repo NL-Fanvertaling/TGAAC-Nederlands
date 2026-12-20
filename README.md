@@ -11,7 +11,9 @@ Een onofficiële Nederlandse fanvertaling van **The Great Ace Attorney Chronicle
 
 De aftiteling is Engels gebleven.
 
-> Dit is een fanproject. Het is niet verbonden aan Capcom.
+> **Disclaimer:** dit is een onofficieel, niet-commercieel fanproject. Het is niet verbonden aan Capcom en wordt niet door Capcom gesteund.
+> De vertaler heeft **geen enkele rechten** op The Great Ace Attorney Chronicles of op de inhoud ervan. **Alle rechten liggen bij Capcom.**
+> The Great Ace Attorney, Ace Attorney en alle bijbehorende namen, personages, teksten, beelden en geluiden zijn eigendom van Capcom Co., Ltd.
 > Je hebt je **eigen, legaal gekochte** exemplaar van het spel nodig. Hier staat geen spel en ook geen sleutels.
 
 ## Installeren
