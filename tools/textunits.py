@@ -72,20 +72,39 @@ def vis_len(s):
     return len(MARK.sub('', s))
 
 
-def px(s):
-    """Breedte van zichtbare tekst in pixels volgens het spellettertype."""
-    return sum(FONT.get(c, 22.0) for c in MARK.sub('', s))
+ICON = 44.0   # breedte van een knop-icoon (<ICON ...>)
+VET = 1.12    # <FONT 2> (vetgedrukte termen) is breder dan het gewone lettertype
 
 
-def wrap(s, width=WIDTH):
+def px(s, clusters=None):
+    """Breedte van zichtbare tekst in pixels volgens het spellettertype.
+    Met clusters tellen iconen en vetgedrukte stukken mee."""
+    if not clusters:
+        return sum(FONT.get(c, 22.0) for c in MARK.sub('', s))
+    w, vet = 0.0, False
+    for piece in re.split(r'(\{\d+\})', s):
+        m = MARK.fullmatch(piece)
+        if m:
+            i = int(m.group(1)) - 1
+            c = clusters[i] if i < len(clusters) else ''
+            w += ICON * c.count('<ICON')
+            a, b = c.rfind('<FONT 2>'), c.rfind('</FONT>')
+            if a >= 0 or b >= 0:
+                vet = a > b
+        else:
+            w += sum(FONT.get(ch, 22.0) for ch in piece) * (VET if vet else 1)
+    return w
+
+
+def wrap(s, width=WIDTH, clusters=None):
     """Greedy afbreken op spaties; '\\n' in de tekst is een harde regelbreuk."""
     if '\\n' in s:
-        return [l for part in s.split('\\n') for l in wrap(part.strip(), width)]
+        return [l for part in s.split('\\n') for l in wrap(part.strip(), width, clusters)]
     words = s.split(' ')
     lines, cur = [], ''
     for w in words:
         cand = w if not cur else cur + ' ' + w
-        if cur and px(cand) > width:
+        if cur and px(cand, clusters) > width:
             lines.append(cur)
             cur = w
         else:
@@ -107,7 +126,7 @@ def parse_mode(mode):
     return mode, WIDTH, 0
 
 
-def check(en_display, nl, mode):
+def check(en_display, nl, mode, clusters=None):
     """Lijst foutmeldingen voor een vertaling. mode: 'L' opmaak, 'W' afbreken, '' label/vrije tekst."""
     errs = []
     mode, width, maxlines = parse_mode(mode)
@@ -124,10 +143,10 @@ def check(en_display, nl, mode):
             if px(l) > limit:
                 errs.append(f'regel te breed ({px(l):.0f}px > {limit:.0f}px)')
     elif mode == 'W':
-        lines = wrap(nl.strip(), width)
+        lines = wrap(nl.strip(), width, clusters)
         if len(lines) > maxlines:
-            errs.append(f'{len(lines)} regels bij {width}px (max {maxlines}), {px(nl):.0f}px')
-        if any(px(l) > width for l in lines):
+            errs.append(f'{len(lines)} regels bij {width}px (max {maxlines}), {px(nl, clusters):.0f}px')
+        if any(px(l, clusters) > width for l in lines):
             errs.append('woord te lang voor een regel')
     else:
         el, nlen = px(en_display), px(nl)
@@ -135,6 +154,9 @@ def check(en_display, nl, mode):
             errs.append(f'LET OP label veel breder ({nlen:.0f} vs {el:.0f}px)')
     if '\t' in nl:
         errs.append('tab in tekst')
+    mist = sorted({c for c in MARK.sub('', nl) if c not in FONT and c not in en_display and c != '\\'})
+    if mist:
+        errs.append('teken niet in spellettertype: ' + ' '.join(mist))
     return errs
 
 
@@ -144,7 +166,7 @@ def join_box(parts, nl, mode='W'):
     if parts['layout']:
         body = nl.replace('\\n', '\r\n')
     elif parts['wrap'] or mode.startswith('W'):
-        body = '\r\n'.join(wrap(nl.strip(), width))
+        body = '\r\n'.join(wrap(nl.strip(), width, parts['clusters']))
     else:
         body = nl.replace('\\n', '\r\n')
     body = MARK.sub(lambda m: parts['clusters'][int(m.group(1)) - 1], body)

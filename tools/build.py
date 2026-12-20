@@ -43,9 +43,34 @@ def translate_gmd(raw, by_text, nl, modes):
         for box in s.split('<PAGE>'):
             p = split_box(box)
             uid = by_text.get(p['display']) if p else None
-            boxes.append(join_box(p, nl[uid], modes[uid]) if uid in nl else box)
+            # onvertaalde (identieke) regels blijven precies het origineel, ook qua regeleinden
+            boxes.append(join_box(p, nl[uid], modes[uid]) if uid in nl and nl[uid] != p['display'] else box)
         new.append('<PAGE>'.join(boxes))
     return build_gmd(raw, new) if new != secs else None
+
+
+def gmd_bronnen(name):
+    for rel in project_sources(name):
+        if rel.endswith('.gmd'):
+            yield open(os.path.join(SRC, rel), 'rb').read()
+            continue
+        data, ver, ents = read_arc(os.path.join(SRC, rel))
+        for e in ents:
+            if e['type'] == GMD:
+                yield entry_data(data, e)
+
+
+def verzamel_clusters(name, by_text):
+    """uid -> codegroepen ({n}) uit de bron, zodat iconen en vet meetellen bij de breedte."""
+    out = {}
+    for raw in gmd_bronnen(name):
+        for s in parse_gmd(raw)['sections']:
+            for box in s.split('<PAGE>'):
+                p = split_box(box)
+                uid = by_text.get(p['display']) if p else None
+                if uid and uid not in out:
+                    out[uid] = p['clusters']
+    return out
 
 
 def main(name, only_check):
@@ -55,12 +80,15 @@ def main(name, only_check):
     layout = {k: (v.split('\t') + [''])[1] for k, v in en_raw.items()}
     by_text = {v: k for k, v in en.items()}
     nl = load_tsv(os.path.join(tdir, 'nl.tsv'))
+    clusters = verzamel_clusters(name, by_text)
     errors = 0
     for k, v in nl.items():
         if k not in en:
             print(f'{k}: onbekende id'); errors += 1
             continue
-        for err in check(en[k], v, layout[k]):
+        if v == en[k]:
+            continue                      # onvertaald: blijft het origineel
+        for err in check(en[k], v, layout[k], clusters.get(k)):
             print(f'{k}: {err}\n   EN: {en[k]}\n   NL: {v}')
             errors += not err.startswith('LET OP')
     print(f'{name}: {len(nl)}/{len(en)} vertaald, {errors} fouten')
