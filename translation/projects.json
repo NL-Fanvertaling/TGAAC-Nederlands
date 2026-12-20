@@ -1,0 +1,116 @@
+{
+ "GO_sce00_eng": [
+  "archive/GO/sce00_eng.arc"
+ ],
+ "GO_sce01_eng": [
+  "archive/GO/sce01_eng.arc"
+ ],
+ "menu": [
+  "archive/msg_sys_eng.arc",
+  "archive/msg_cmn_eng.arc",
+  "archive/title_select_eng.arc",
+  "archive/common/title_select_eng.arc",
+  "archive/title_launcher_eng.arc",
+  "msgCommon/saveload_eng.gmd",
+  "msgCommon/title_slot_eng.gmd",
+  "GO/script/output/_sce00_system_eng.gmd",
+  "BB/script/output/_sce00_system_eng.gmd"
+ ],
+ "GO_algemeen": [
+  "archive/GO/msg_title_eng.arc",
+  "GO/msg/explain_title_eng.gmd",
+  "GO/msg/explain_content_eng.gmd",
+  "GO/msg/explain_support_eng.gmd",
+  "GO/script/output/_macro00_eng.gmd",
+  "GO/script/output/_sce00_pair_eng.gmd",
+  "GO/msg/pair_reasoning_topic_label_eng.gmd",
+  "GO/msg/pair_reasoning_topic_message_eng.gmd",
+  "GO/msg/pair_reasoning_topic_title_eng.gmd",
+  "GO/msg/pair_reasoning_evidence_name_eng.gmd",
+  "GO/msg/eventCutSubtitles_eng.gmd",
+  "GO/msg/movie_subtitle_eng.gmd",
+  "GO/msg/item0_03_00_subtitles_eng.gmd",
+  "GO/msg/item0_04_00_subtitles_eng.gmd",
+  "GO/msg/item0_14_00_subtitles_eng.gmd"
+ ],
+ "GO_sce02_eng": [
+  "archive/GO/sce02_eng.arc"
+ ],
+ "GO_sce03_eng": [
+  "archive/GO/sce03_eng.arc"
+ ],
+ "GO_sce04_eng": [
+  "archive/GO/sce04_eng.arc"
+ ],
+ "BB_sce00_eng": [
+  "archive/BB/sce00_eng.arc"
+ ],
+ "BB_sce01_eng": [
+  "archive/BB/sce01_eng.arc"
+ ],
+ "BB_sce02_eng": [
+  "archive/BB/sce02_eng.arc"
+ ],
+ "BB_sce03_eng": [
+  "archive/BB/sce03_eng.arc"
+ ],
+ "BB_sce04_eng": [
+  "archive/BB/sce04_eng.arc"
+ ],
+ "GO_rest": [
+  "GO/script/output/_macro01_eng.gmd",
+  "GO/script/output/_macro02_eng.gmd",
+  "GO/script/output/_macro03_eng.gmd",
+  "GO/script/output/_macro04_eng.gmd",
+  "GO/msg/pair_reasoning_sce01_eng.gmd",
+  "GO/msg/pair_reasoning_sce03_eng.gmd",
+  "GO/msg/pair_reasoning_sce04_eng.gmd",
+  "GO/msg/blood_sample_eng.gmd",
+  "GO/msg/item1_10_00_subtitles_eng.gmd",
+  "GO/msg/item1_12_00_subtitles_eng.gmd"
+ ],
+ "BB_algemeen": [
+  "archive/BB/msg_title_eng.arc",
+  "BB/msg/eventCutSubtitles_eng.gmd",
+  "BB/msg/explain_content_eng.gmd",
+  "BB/msg/explain_support_eng.gmd",
+  "BB/msg/explain_title_eng.gmd",
+  "BB/msg/item6_09_01_subtitles_eng.gmd",
+  "BB/msg/pair_reasoning_01_eng.gmd",
+  "BB/msg/pair_reasoning_02_eng.gmd",
+  "BB/msg/pair_reasoning_03_eng.gmd",
+  "BB/msg/pair_reasoning_04_eng.gmd",
+  "BB/msg/pair_reasoning_05_eng.gmd",
+  "BB/msg/pair_reasoning_cast_name_eng.gmd",
+  "BB/msg/pair_reasoning_evidence_name_eng.gmd",
+  "BB/msg/pair_reasoning_topic_label_eng.gmd",
+  "BB/msg/pair_reasoning_topic_message_eng.gmd",
+  "BB/msg/pair_reasoning_topic_title_eng.gmd",
+  "BB/script/output/_macro00_eng.gmd",
+  "BB/script/output/_macro01_eng.gmd",
+  "BB/script/output/_macro02_eng.gmd",
+  "BB/script/output/_macro03_eng.gmd",
+  "BB/script/output/_macro04_eng.gmd",
+  "BB/script/output/_sce00_pair_eng.gmd"
+ ],
+ "_eigen_breedte": [
+  "menu",
+  "GO_algemeen",
+  "GO_rest",
+  "BB_algemeen",
+  "extras"
+ ],
+ "extras": [
+  "archive/special_cmn_eng.arc"
+ ],
+ "GO_escapades": [
+  "GO/script/output/_sce07_c001_0000_eng.gmd",
+  "GO/script/output/_sce07_c002_0000_eng.gmd",
+  "GO/script/output/_sce07_c003_0000_eng.gmd",
+  "GO/script/output/_sce07_c004_0000_eng.gmd",
+  "GO/script/output/_sce07_c005_0000_eng.gmd",
+  "GO/script/output/_sce07_c006_0000_eng.gmd",
+  "GO/script/output/_sce07_c007_0000_eng.gmd",
+  "GO/script/output/_sce07_c008_0000_eng.gmd"
+ ]
+}
