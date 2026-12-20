@@ -6,7 +6,7 @@ Een onofficiële Nederlandse fanvertaling van **The Great Ace Attorney Chronicle
 - alle dialogen van beide spellen (Adventures en Resolve)
 - alle menu's en de interface
 - de 8 Escapades
-- de extra's: Onderscheidingen, Kleermaker, Galerij, Auditorium en de speciale filmpjes
+- de extra's: Onderscheidingen, Kleermaker, Galerij, Auditorium en de speciale filmpjes, inclusief de plaatjes (menu, tijdschriftcovers van de Escapades)
 - de uitroepen in beeld en geluid ("Protest!", "Wacht even!", "Pak aan!")
 - het titelscherm ("Druk op een knop")
 
